@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT toolkit — field reference</title>
+<meta name="description" content="A categorized OSINT toolkit for researchers and investigators, with a dedicated section for Indian public-record sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="stamp-line">field reference // compiled 2026</div>
+    <h1 class="title">OSINT toolkit</h1>
+    <p class="subhead">A working set of open-source intelligence tools, organized by function — plus a dedicated index of Indian public-record and verification sources.</p>
+    <div class="meta-row">
+      <span><b id="stat-categories">0</b> categories</span>
+      <span><b id="stat-tools">0</b> sources indexed</span>
+      <span>Maintained by <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+    <div class="search-panel">
+      <span class="tag">query //</span>
+      <input id="search" type="text" placeholder="search by tool, category, or keyword" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<nav class="chips" id="chips"></nav>
+
+<main class="wrap" id="categories"></main>
+
+<footer class="wrap">
+  <div class="disclaimer">
+    Listed for research, journalism, security, and investigative work. Follow applicable law and platform terms — several entries (breach-data lookups, facial search, people-search aggregators) carry real privacy and consent implications and should be used accordingly.
+  </div>
+  <div class="credit">
+    Structure adapted from the <a href="https://start.me/p/L1rEYQ/osint4all" target="_blank" rel="noopener">OSINT4ALL</a> collection (CC0-1.0). India section compiled from public government portals and the <a href="https://github.com/paulpogoda/OSINT-Tools-India" target="_blank" rel="noopener">OSINT-Tools-India</a> reference list.
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("stat-categories").textContent = TOOLKIT.length;
+    document.getElementById("stat-tools").textContent = TOOLKIT.reduce((n, c) => n + c.tools.length, 0);
+  });
+</script>
+</body>
+</html>
