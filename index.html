@@ -9,7 +9,281 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{
+  --bg:#1B2027;
+  --bg-raised:#20262F;
+  --grid-line:rgba(231,227,214,0.05);
+  --paper:#F1ECE0;
+  --paper-dim:#E6E0D0;
+  --ink:#23241F;
+  --ink-dim:#5B5A50;
+  --cream:#E7E3D6;
+  --cream-dim:#ADA99A;
+  --cream-muted:#8E8C80;
+  --rust:#C4531D;
+  --rust-dim:#8E3D16;
+  --line:rgba(231,227,214,0.14);
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*{box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  margin:0;
+  background:
+    repeating-linear-gradient(0deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 48px),
+    repeating-linear-gradient(90deg, var(--grid-line) 0px, var(--grid-line) 1px, transparent 1px, transparent 48px),
+    var(--bg);
+  color:var(--cream);
+  font-family:var(--sans);
+  line-height:1.6;
+}
+
+a{color:inherit;}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+/* ---------- header ---------- */
+
+header.hero{
+  padding:64px 0 40px;
+  border-bottom:1px solid var(--line);
+}
+
+.stamp-line{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--rust);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.stamp-line::before{
+  content:"";
+  width:8px;height:8px;
+  background:var(--rust);
+  display:inline-block;
+}
+
+h1.title{
+  font-family:var(--mono);
+  font-weight:500;
+  font-size:clamp(32px,5vw,52px);
+  letter-spacing:-0.01em;
+  margin:0 0 16px;
+  color:var(--paper);
+}
+
+.subhead{
+  max-width:560px;
+  font-size:16px;
+  color:var(--cream-muted);
+  margin:0 0 32px;
+}
+
+.meta-row{
+  display:flex;
+  gap:32px;
+  flex-wrap:wrap;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--cream-muted);
+  border-top:1px solid var(--line);
+  padding-top:16px;
+}
+
+.meta-row span b{color:var(--paper);font-weight:500;}
+
+/* ---------- search ---------- */
+
+.search-panel{
+  margin-top:32px;
+  display:flex;
+  gap:0;
+  border:1px solid var(--line);
+  background:var(--bg-raised);
+}
+
+.search-panel .tag{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.08em;
+  color:var(--rust);
+  padding:14px 16px;
+  border-right:1px solid var(--line);
+  white-space:nowrap;
+  align-self:center;
+}
+
+.search-panel input{
+  flex:1;
+  background:transparent;
+  border:none;
+  color:var(--paper);
+  font-family:var(--mono);
+  font-size:14px;
+  padding:14px 16px;
+  outline:none;
+}
+
+.search-panel input::placeholder{color:var(--cream-dim, #6d6b60);}
+
+/* ---------- category nav ---------- */
+
+nav.chips{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+nav.chips .chip{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--cream-muted);
+  border:1px solid var(--line);
+  padding:6px 12px;
+  margin-right:8px;
+  cursor:pointer;
+  text-decoration:none;
+}
+
+nav.chips .chip .code{color:var(--rust);}
+
+nav.chips .chip:hover{border-color:var(--rust-dim);color:var(--paper);}
+
+/* ---------- sections ---------- */
+
+section.category{
+  padding:56px 0 8px;
+  border-bottom:1px solid var(--line);
+}
+
+.category-head{
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:24px;
+}
+
+.category-head .code{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--rust);
+  border:1px solid var(--rust-dim);
+  padding:2px 8px;
+}
+
+.category-head h2{
+  font-family:var(--mono);
+  font-weight:500;
+  font-size:20px;
+  margin:0;
+  color:var(--paper);
+}
+
+.category-head .count{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--cream-muted);
+  margin-left:auto;
+}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+  gap:1px;
+  background:var(--line);
+  margin-bottom:40px;
+}
+
+.tool-card{
+  background:var(--paper);
+  color:var(--ink);
+  padding:16px 18px;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  transition:background 0.12s ease;
+}
+
+.tool-card:hover{background:var(--paper-dim);}
+
+.tool-card .name{
+  font-weight:500;
+  font-size:14.5px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:flex-start;
+}
+
+.tool-card .name i{
+  font-size:14px;
+  color:var(--rust);
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.tool-card .note{
+  font-size:12.5px;
+  color:var(--ink-dim);
+  line-height:1.5;
+}
+
+/* ---------- footer ---------- */
+
+footer{
+  padding:48px 0 64px;
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--cream-muted);
+}
+
+footer .disclaimer{
+  border-left:2px solid var(--rust-dim);
+  padding-left:16px;
+  margin-bottom:24px;
+  max-width:640px;
+  color:var(--cream-dim, #ada99a);
+}
+
+footer .credit{color:var(--cream-muted);}
+footer a{color:var(--rust);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* ---------- empty state ---------- */
+
+.no-results{
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--cream-muted);
+  padding:40px 0;
+}
+
+@media (max-width:600px){
+  header.hero{padding:40px 0 28px;}
+  .meta-row{gap:16px;}
+  section.category{padding:40px 0 4px;}
+}
+
+</style>
 </head>
 <body>
 
@@ -43,8 +317,216 @@
   </div>
 </footer>
 
-<script src="assets/data.js"></script>
-<script src="assets/script.js"></script>
+<script>
+const TOOLKIT = [
+  {
+    id: "india",
+    label: "India — local sources",
+    code: "IN-01",
+    tools: [
+      { name: "MCA21 company/LLP search", url: "https://www.mca.gov.in/mcafoportal/companyLLPMasterData.do", note: "Official company & LLP registry lookup" },
+      { name: "GST taxpayer search", url: "https://services.gst.gov.in/services/searchtp", note: "Verify GSTIN, business legal name, status" },
+      { name: "Udyam registration search", url: "https://udyamregistration.gov.in/Udyam_Verify.aspx", note: "MSME registration verification" },
+      { name: "Trademark search (IP India)", url: "https://ipindiaonline.gov.in/tmrpublicsearch/frmmain.aspx", note: "Registered trademarks" },
+      { name: "Zauba Corp", url: "https://www.zaubacorp.com/", note: "MCA data reformatted — director networks, group companies" },
+      { name: "Tofler", url: "https://www.tofler.in/", note: "Company financials, director/shareholding graphs" },
+      { name: "VAHAN (Parivahan)", url: "https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml", note: "Vehicle registration, RC, insurance/PUC status" },
+      { name: "Sarathi (driving licence)", url: "https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do", note: "DL verification portal" },
+      { name: "eCourts India", url: "https://ecourts.gov.in/ecourts_home/", note: "Case status across district & high courts" },
+      { name: "NJDG — National Judicial Data Grid", url: "https://njdg.ecourts.gov.in/", note: "Aggregated pendency & case-flow data" },
+      { name: "Indian Kanoon", url: "https://indiankanoon.org/", note: "Full-text case law search engine" },
+      { name: "National Voter Service Portal", url: "https://voters.eci.gov.in/", note: "Voter enrolment services" },
+      { name: "Electoral search (ECI)", url: "https://electoralsearch.eci.gov.in/", note: "Search own entry in electoral rolls" },
+      { name: "data.gov.in", url: "https://data.gov.in/", note: "National open data portal" },
+      { name: "RTI Online", url: "https://rtionline.gov.in/", note: "File RTI requests to central ministries" },
+      { name: "Bhuvan (ISRO)", url: "https://bhuvan.nrsc.gov.in/", note: "Indian satellite imagery & thematic maps" },
+      { name: "Bhulekh (Uttar Pradesh)", url: "http://upbhulekh.gov.in/", note: "UP land records" },
+      { name: "Mahabhulekh (Maharashtra)", url: "https://bhulekh.mahabhumi.gov.in/", note: "Maharashtra land records — needs Indian IP" },
+      { name: "Dharani (Telangana)", url: "https://dharani.telangana.gov.in/", note: "Telangana land records" },
+      { name: "Bhoomi (Karnataka)", url: "https://landrecords.karnataka.gov.in/", note: "Karnataka land records" },
+      { name: "DORIS (Delhi)", url: "https://doris.delhigovt.nic.in/", note: "Delhi property registration index" },
+      { name: "Truecaller", url: "https://www.truecaller.com/", note: "Caller-ID / spam lookup, India-founded" },
+      { name: "JustDial", url: "https://www.justdial.com/", note: "Local business directory" },
+      { name: "INRegistry WHOIS", url: "https://www.registry.in/WHOIS_Search_Result", note: ".in domain WHOIS lookup" },
+      { name: "UNISHKA India OSINT toolkit", url: "https://unishka.substack.com/p/osint-of-india", note: "Curated writeup this section draws from" },
+      { name: "paulpogoda/OSINT-Tools-India", url: "https://github.com/paulpogoda/OSINT-Tools-India", note: "GitHub-maintained India-specific link list" }
+    ]
+  },
+  {
+    id: "unified", label: "Unified search & frameworks", code: "GL-01",
+    tools: [
+      { name: "OSINT Framework", url: "https://osintframework.com/", note: "Category tree of tools" },
+      { name: "IntelTechniques tools", url: "https://inteltechniques.com/tools/", note: "Michael Bazzell's search tool set" },
+      { name: "SynapsInt", url: "https://synapsint.com/", note: "Multi-source unified lookup" },
+      { name: "Criminal IP", url: "https://www.criminalip.io/", note: "Asset & threat search engine" },
+      { name: "jivoi/awesome-osint", url: "https://github.com/jivoi/awesome-osint", note: "GitHub awesome-list" }
+    ]
+  },
+  {
+    id: "people", label: "People & username", code: "GL-02",
+    tools: [
+      { name: "WhatsMyName", url: "https://whatsmyname.app/", note: "Username enumeration across sites" },
+      { name: "Sherlock", url: "https://github.com/sherlock-project/sherlock", note: "CLI username search" },
+      { name: "Maigret", url: "https://github.com/soxoj/maigret", note: "Deeper username OSINT, HTML report" },
+      { name: "IDCrawl", url: "https://www.idcrawl.com/", note: "People search aggregator" },
+      { name: "TruePeopleSearch", url: "https://www.truepeoplesearch.com/", note: "US-focused people search" }
+    ]
+  },
+  {
+    id: "email", label: "Email & phone", code: "GL-03",
+    tools: [
+      { name: "Epieos", url: "https://epieos.com/", note: "Email → linked accounts" },
+      { name: "holehe", url: "https://github.com/megadose/holehe", note: "Check email against 120+ sites" },
+      { name: "h8mail", url: "https://github.com/khast3x/h8mail", note: "Breach-data email hunting" },
+      { name: "PhoneInfoga", url: "https://github.com/sundowndev/PhoneInfoga", note: "Phone number OSINT framework" },
+      { name: "ignorant", url: "https://github.com/megadose/ignorant", note: "Check phone against apps without notifying owner" }
+    ]
+  },
+  {
+    id: "social", label: "Social platforms", code: "GL-04",
+    tools: [
+      { name: "Nitter instances", url: "https://xnaas.github.io/nitter-instances/", note: "Twitter/X without login" },
+      { name: "GHunt", url: "https://github.com/mxrch/GHunt", note: "Google account OSINT" },
+      { name: "Instaloader", url: "https://instaloader.github.io/", note: "Instagram scraping" },
+      { name: "Osintgram", url: "https://github.com/Datalux/Osintgram", note: "Instagram OSINT toolkit" },
+      { name: "Reveddit", url: "https://www.reveddit.com/", note: "See removed Reddit content" }
+    ]
+  },
+  {
+    id: "domain", label: "Domain, IP & infrastructure", code: "GL-05",
+    tools: [
+      { name: "Shodan", url: "https://www.shodan.io", note: "Internet-connected device search" },
+      { name: "Censys", url: "https://censys.io/", note: "Host & certificate search" },
+      { name: "crt.sh", url: "https://crt.sh/", note: "Certificate transparency log search" },
+      { name: "SecurityTrails", url: "https://securitytrails.com/", note: "Historical DNS/WHOIS" },
+      { name: "urlscan.io", url: "https://urlscan.io/", note: "URL/page scan sandbox" },
+      { name: "dnsdumpster", url: "https://dnsdumpster.com/", note: "DNS recon" }
+    ]
+  },
+  {
+    id: "threat", label: "Threat intel & malware", code: "GL-06",
+    tools: [
+      { name: "VirusTotal", url: "https://www.virustotal.com/gui/", note: "File/URL/hash reputation" },
+      { name: "Malpedia", url: "https://malpedia.caad.fkie.fraunhofer.de/", note: "Malware family reference" },
+      { name: "ANY.RUN", url: "https://app.any.run/", note: "Interactive sandbox" },
+      { name: "AlienVault OTX", url: "https://otx.alienvault.com/", note: "Threat indicator sharing" },
+      { name: "ThreatMiner", url: "https://www.threatminer.org/", note: "IOC pivoting" }
+    ]
+  },
+  {
+    id: "geo", label: "Geolocation & imagery", code: "GL-07",
+    tools: [
+      { name: "Yandex Images", url: "https://yandex.com/images/", note: "Often stronger reverse image search than Google" },
+      { name: "Mapillary", url: "https://www.mapillary.com/app/", note: "Street-level imagery" },
+      { name: "Wikimapia", url: "http://wikimapia.org/", note: "User-annotated maps" },
+      { name: "PimEyes", url: "https://pimeyes.com/en/", note: "Facial-image search — use carefully, consent issues" },
+      { name: "FotoForensics", url: "https://fotoforensics.com/", note: "Image error-level analysis" }
+    ]
+  },
+  {
+    id: "breach", label: "Breach & leak data", code: "GL-08",
+    tools: [
+      { name: "Have I Been Pwned", url: "https://haveibeenpwned.com/", note: "Breach exposure check" },
+      { name: "DeHashed", url: "https://dehashed.com/", note: "Searchable breach index — paid" },
+      { name: "Intelligence X", url: "https://intelx.io/", note: "Leak, darknet & document search" }
+    ]
+  },
+  {
+    id: "vehicle", label: "Vehicle & transport", code: "GL-09",
+    tools: [
+      { name: "Flightradar24", url: "https://www.flightradar24.com/", note: "Live flight tracking" },
+      { name: "MarineTraffic", url: "https://www.marinetraffic.com/", note: "Vessel tracking" },
+      { name: "ADS-B Exchange", url: "https://globe.adsbexchange.com/", note: "Unfiltered flight data" }
+    ]
+  },
+  {
+    id: "records", label: "Public & government records", code: "GL-10",
+    tools: [
+      { name: "OpenCorporates", url: "https://opencorporates.com/", note: "Global company registry aggregator" },
+      { name: "ICIJ Offshore Leaks", url: "https://offshoreleaks.icij.org/", note: "Panama/Paradise/Pandora papers data" },
+      { name: "LittleSis", url: "https://littlesis.org/", note: "Power/relationship mapping" },
+      { name: "CourtListener", url: "https://www.courtlistener.com/", note: "US court opinions & dockets" }
+    ]
+  },
+  {
+    id: "privacy", label: "Privacy & secure comms", code: "GL-11",
+    tools: [
+      { name: "Signal", url: "https://signal.org/", note: "E2E messaging" },
+      { name: "Tor Project", url: "https://www.torproject.org/download/", note: "Anonymized browsing" },
+      { name: "Privacy Guides", url: "https://privacyguides.org/", note: "Tool & practice reference" },
+      { name: "Surveillance Self-Defense", url: "https://ssd.eff.org/", note: "EFF's practical guide" }
+    ]
+  },
+  {
+    id: "toolset", label: "General toolset", code: "GL-12",
+    tools: [
+      { name: "CyberChef", url: "https://gchq.github.io/CyberChef/", note: "Data decode/encode/transform swiss-army knife" },
+      { name: "Wayback Machine", url: "https://web.archive.org/", note: "Historical page snapshots" },
+      { name: "archive.today", url: "https://archive.ph/", note: "Manual page archiving" },
+      { name: "pywhat", url: "https://pypi.org/project/pywhat/", note: "Identify what a string is" },
+      { name: "theHarvester", url: "https://pypi.org/project/theHarvester/", note: "Email/subdomain/name harvesting" }
+    ]
+  }
+];
+
+</script>
+<script>
+function iconFor(url){
+  if(url.includes("github.com")) return "ti-brand-github";
+  return "ti-external-link";
+}
+
+function renderChips(){
+  const nav = document.getElementById("chips");
+  nav.innerHTML = TOOLKIT.map(cat =>
+    `<a class="chip" href="#${cat.id}"><span class="code">${cat.code}</span>${cat.label}</a>`
+  ).join("");
+}
+
+function renderCategories(filter){
+  const root = document.getElementById("categories");
+  const q = (filter || "").trim().toLowerCase();
+  let anyResults = false;
+  let html = "";
+
+  TOOLKIT.forEach(cat => {
+    const tools = cat.tools.filter(t => {
+      if(!q) return true;
+      return (t.name + " " + t.note + " " + cat.label).toLowerCase().includes(q);
+    });
+    if(tools.length === 0) return;
+    anyResults = true;
+    html += `
+      <section class="category" id="${cat.id}">
+        <div class="category-head">
+          <span class="code">${cat.code}</span>
+          <h2>${cat.label}</h2>
+          <span class="count">${tools.length} source${tools.length === 1 ? "" : "s"}</span>
+        </div>
+        <div class="card-grid">
+          ${tools.map(t => `
+            <a class="tool-card" href="${t.url}" target="_blank" rel="noopener">
+              <span class="name">${t.name}<i class="ti ${iconFor(t.url)}" aria-hidden="true"></i></span>
+              <span class="note">${t.note}</span>
+            </a>
+          `).join("")}
+        </div>
+      </section>
+    `;
+  });
+
+  root.innerHTML = anyResults ? html : `<p class="no-results">No sources match "${filter}".</p>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderChips();
+  renderCategories("");
+  document.getElementById("search").addEventListener("input", (e) => {
+    renderCategories(e.target.value);
+  });
+});
+
+</script>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("stat-categories").textContent = TOOLKIT.length;
